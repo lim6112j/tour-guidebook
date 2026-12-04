@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --page-background: #f7f1e3;
+  --surface-background: #fffcf6;
+  --panel-background: #ebe1d1;
+  --text-color: #171411;
+}
+
+body {
+  font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Avenir Next", "Helvetica Neue", sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Bradley Hand", "Segoe Print", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes scene-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes leaf-fall {
+  0% { transform: translate(0, -60px) rotate(0deg); opacity: 0; }
+  10% { opacity: .9; }
+  100% { transform: translate(140px, 640px) rotate(420deg); opacity: 0; }
+}
+
+@keyframes steam-rise {
+  0% { transform: translateY(30px) scaleX(.85); opacity: 0; }
+  25% { opacity: .55; }
+  100% { transform: translateY(-170px) scaleX(1.15); opacity: 0; }
+}
+
+@keyframes water-shimmer {
+  0%, 100% { transform: translateX(-12px); opacity: .2; }
+  50% { transform: translateX(12px); opacity: .65; }
+}
+
+@keyframes cloud-drift {
+  0%, 100% { transform: translateX(-30px); }
+  50% { transform: translateX(40px); }
+}
+
+@keyframes snow-fall {
+  0% { transform: translate(0, -40px); opacity: 0; }
+  10% { opacity: .9; }
+  100% { transform: translate(60px, 640px); opacity: 0; }
+}
+
+@keyframes light-pulse {
+  0%, 100% { opacity: .18; transform: scale(.92); }
+  50% { opacity: .38; transform: scale(1.08); }
+}
+
+.animate-scene-in { animation: scene-in .45s ease-out both; }
+.motion-leaf { animation: leaf-fall 9s linear infinite; transform-box: fill-box; transform-origin: center; }
+.motion-steam { animation: steam-rise 5s ease-out infinite; }
+.motion-water { animation: water-shimmer 3.5s ease-in-out infinite; }
+.motion-cloud { animation: cloud-drift 18s ease-in-out infinite; }
+.motion-cloud-slow { animation-duration: 26s; animation-delay: -8s; }
+.motion-snow { animation: snow-fall 8s linear infinite; }
+.motion-light { animation: light-pulse 6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }

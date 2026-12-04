@@ -1,0 +1,52 @@
+{
+  "name": "ai-travel-scroll",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3002",
+    "build": "next build",
+    "start": "next start --port 3002",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:test": "vitest run tests/integration/db/migrate.test.ts",
+    "test:e2e": "playwright test",
+    "worker": "node --env-file-if-exists=.env.local --import tsx scripts/worker.ts"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.750.0",
+    "drizzle-orm": "^0.45.4",
+    "next": "^15.5.0",
+    "next-auth": "^4.24.11",
+    "pg": "^8.13.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "postcss": "^8.5.34",
+    "esbuild": "^0.28.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@testing-library/jest-dom": "^6.6.0",
+    "@testing-library/react": "^16.2.0",
+    "@types/node": "^22.13.0",
+    "@types/pg": "^8.11.11",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9.20.0",
+    "eslint-config-next": "^15.5.0",
+    "jsdom": "^26.0.0",
+    "playwright": "^1.51.0",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^3.4.17",
+    "tsx": "^4.23.15",
+    "typescript": "^5.7.3",
+    "vitest": "^5.1.2"
+  }
+}
